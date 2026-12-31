@@ -5,6 +5,7 @@ import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import { readFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:net';
+import { setTimeout as delay } from 'node:timers/promises';
 import { parse } from 'dotenv';
 
 const config = parse(readFileSync('.env'));
@@ -38,12 +39,21 @@ Object.assign(env, { DOTENV_CONFIG_PATH: `${database}.no-env`, WEB_CONCURRENCY: 
 
 const child = spawn(process.execPath, ['dist/server/cluster.mjs'], { env, stdio: ['ignore', 'pipe', 'inherit'] });
 const closed = once(child, 'close');
-async function api(path, token, body, key) {
+async function api(path, token, body, key, retries = 6) {
   const response = await fetch(`${origin}/api/v1${path}`, {
     method: body ? 'POST' : 'GET', redirect: 'error', signal: AbortSignal.timeout(15000),
     headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }),
       ...(key && { 'X-Idempotency-Key': key }) }, body: JSON.stringify(body),
   });
+  // The safety sandbox can briefly trip the local server's load guard. Only
+  // repeat requests explicitly rejected before the route handler ran.
+  if (response.status === 503 && retries && response.headers.get('retry-after') === '2') {
+    const rejection = await response.json();
+    if (rejection.rule_id === 'RULE_ADAPTIVE_LOAD_SHEDDING') {
+      await delay(2000);
+      return api(path, token, body, key, retries - 1);
+    }
+  }
   if (!response.ok) throw Error(`${path}: HTTP ${response.status}`);
   return response.json();
 }
