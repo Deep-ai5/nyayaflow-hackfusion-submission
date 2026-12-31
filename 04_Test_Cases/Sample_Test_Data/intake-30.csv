@@ -1,0 +1,31 @@
+﻿id,language,style,text,expected_category_id,expected_taluka,expected_sensitive
+MR-01,mr,colloquial,"वजीराबाद मध्ये ३ दिवसांपासून पथदिवे बंद आहेत, रात्री अंधारामुळे अपघाताची भीती आहे.",C009,Nanded,false
+MR-02,mr,formal,मुदखेड शहरातील मुख्य जलवाहिनीतून गढूळ व दूषित पाणी पुरवठा होत आहे.,C005,Mudkhed,false
+MR-03,mr,colloquial,"हदगाव शाळेजवळ रस्त्यावर उघडी वीज तार लोंबकळत आहे, तात्काळ धोका आहे.",C010,Hadgaon,true
+MR-04,mr,formal,"किनवट ग्रामीण रुग्णालयात भ्रष्टाचार व रुग्णांची गैरसोय सुरू आहे, गोपनीय चौकशी करावी.",C030,Kinwat,true
+MR-05,mr,colloquial,"देगलूर मुख्य रस्त्यावर मोठे खड्डे पडले आहेत, दुचाकीस्वारांना अपघात होत आहेत.",C001,Degloor,false
+MR-06,mr,colloquial,नायगाव येथे रस्त्याकडेचा नाला तुंबलेला आहे आणि गटाराचे पाणी साचले आहे.,C008,Naigaon,false
+MR-07,mr,colloquial,अर्धापूर मध्ये मुख्य पाण्याची पाईप फुटली असून मोठ्या प्रमाणात पाणी वाया जात आहे.,C003,Ardhapur,false
+MR-08,mr,formal,"भोकर बस स्थानकाजवळ महिलांची छेडछाड होत आहे, तात्काळ महिला सुरक्षा मदत हवी आहे.",C017,Bhokar,true
+MR-09,mr,colloquial,लोहा नगर भागात चार दिवसांपासून कचरा उचलला नाही आणि उघड्यावर कचरा साचला आहे.,C007,Loha,false
+MR-10,mr,formal,"कंधार मधील सरकारी शाळेच्या स्वच्छतागृहाची दुरवस्था झाली आहे, दुरुस्ती करावी.",C020,Kandhar,false
+HI-01,hi,colloquial,"मुदखेड में नल से बहुत गंदा और दूषित पानी आ रहा है, कृपया जांच करें।",C005,Mudkhed,false
+HI-02,hi,formal,"कंधार शहर में मुख्य सड़क की स्ट्रीट लाइट कई दिनों से बंद है, रात में बहुत अंधेरा रहता है।",C009,Kandhar,false
+HI-03,hi,colloquial,मुखेड में पानी की पाइपलाइन फट गई है और सड़क पर पानी बह रहा है।,C003,Mukhed,false
+HI-04,hi,colloquial,"बिलोली में बिजली का खुला तार सड़क के ऊपर लटक रहा है, करंट लगने का खतरा है।",C010,Biloli,true
+HI-05,hi,colloquial,धर्माबाद में नाली जाम होने से गंदा पानी सड़क पर भर गया है।,C008,Dharmabad,false
+HI-06,hi,colloquial,"उमरी सड़क पर बड़े-बड़े गड्ढे हो गए हैं, वाहन चलाना मुश्किल है।",C001,Umri,false
+HI-07,hi,formal,"माहूर मंदिर रोड पर महिलाओं के साथ छेड़छाड़ की घटना हो रही है, गोपनीय सहायता चाहिए।",C017,Mahur,true
+HI-08,hi,colloquial,हिमायतनगर में कचरा खुले में फेंका जा रहा है और गंदगी फैल रही है।,C007,Himayatnagar,false
+HI-09,hi,formal,"किनवट सरकारी अस्पताल में इलाज के लिए रिश्वत मांगी जा रही है, गोपनीय जांच करें।",C030,Kinwat,true
+HI-10,hi,formal,नांदेड राशन दुकान पर अनाज वितरण में अनियमितता की शिकायत है।,C025,Nanded,false
+EN-01,hi,code_mixed,Mudkhed Town mein kal se tap water bahut ganda aur contaminated aa raha hai.,C005,Mudkhed,false
+EN-02,mr,code_mixed,"Nanded CIDCO road var khup khadde padle aahet, urgent pothole repair kara please.",C001,Nanded,false
+EN-03,en,formal,Exposed live electrical wire hanging dangerously low near the school gate in Hadgaon.,C010,Hadgaon,true
+EN-04,en,formal,"Immediate public safety threat reported near Vazirabad market, requires confidential police liaison review.",C026,Nanded,true
+EN-05,en,formal,Confidential child safety and protection concern reported near Bhokar Town bus stand.,C018,Bhokar,true
+EN-06,en,formal,Blocked drainage and sewage waterlogging outside homes in Degloor Town since yesterday.,C008,Degloor,false
+EN-07,mr,code_mixed,"Ardhapur Town madhe 3 divasapasun streetlight band aahet, full dark aahe.",C009,Ardhapur,false
+EN-08,hi,code_mixed,Kinwat Town bus shelter ka roof toot gaya hai aur baithne ki seat nahi hai.,C021,Kinwat,false
+EN-09,en,formal,Roadside water pipeline leakage near Mukhed Town wasting clean drinking water.,C003,Mukhed,false
+EN-10,en,formal,Public toilet near Biloli Town is in unsafe public sanitation condition and uncleaned.,C012,Biloli,false

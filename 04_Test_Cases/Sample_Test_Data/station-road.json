@@ -1,0 +1,10 @@
+{
+  "citizen_confirmed": true,
+  "original_text": "Potholes by the station in Nanded",
+  "normalized_english_query": "Road potholes at the station",
+  "category_id": "C001",
+  "taluka": "Nanded",
+  "locality": "Station Road",
+  "language": "en",
+  "used_deterministic_fallback": true
+}

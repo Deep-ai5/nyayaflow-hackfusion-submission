@@ -1,0 +1,132 @@
+{
+  "title": "NyayaFlow",
+  "live_application": "https://nyayaflow.cloud.run/",
+  "demo_recording": "https://drive.google.com/file/d/1e2OaJfb9CJCvVqnKcCah02jrxOTPGMvU/view?usp=sharing",
+  "team": "Team NyayaFlow",
+  "event": "HackFusion 4.0",
+  "theme": "AI for Governance & Public Services",
+  "problem": "Agentic AI System for Intelligent Grievance Redressal",
+  "value_proposition": "NyayaFlow lets residents report a problem in Marathi, Hindi or English, track who owes them a response and challenge an ineffective repair on the same ticket. AI proposes a category and finds related reports, while district rules and human review govern work orders, evidence and closure.",
+  "public_traces": {
+    "url": "https://nyayaflow.cloud.run/traces",
+    "scope": "Hosted records are separate from local filings. Ordinary traces show Intake, Search, Policy, Priority and Action without the street, contact details or complaint text. Protected cases omit detailed stages and location."
+  },
+  "differentiators": [
+    {
+      "mechanism": "Local text retrieval searches 800 synthetic cases. Incident scoring weighs text 55%, location 30% and time 15%.",
+      "outcome": "Officers can group or unlink reports. Each resident keeps a reference and can dispute their own result independently."
+    },
+    {
+      "mechanism": "The server checks the actor, policy, fallback status, approvals and case version before acting.",
+      "outcome": "A confident fallback prediction still needs review for dispatch. A stale edit prompts a fresh review of the case."
+    },
+    {
+      "mechanism": "The outbox records intended dispatches, and alerts track results by channel.",
+      "outcome": "In the simulated partial failure, staff retry email alone after Telegram accepts the first alert."
+    }
+  ],
+  "nanded_journey": {
+    "scenario": "Synthetic Station Road pothole report (C001)",
+    "input": "04_Test_Cases/Sample_Test_Data/station-road.json",
+    "walkthrough": "03_Demo/README.md",
+    "filing": "The resident confirms the draft. Replaying the same submission key and payload returns the original reference. The local fallback leaves dispatch pending human review.",
+    "days_from_original_filing": {
+      "V1": { "department": "Public Works", "days": 5 },
+      "V2": { "department": "Road Inspection Cell", "days": 4, "new_question": "Landmark" },
+      "V3": { "department": "Road Inspection Cell", "days": 2, "new_question": "Is access blocked?" },
+      "V4": { "department": "Road Inspection Cell", "days": 3, "new_question": "How many days has the problem persisted?" }
+    },
+    "repair": "After approval, pipe repair precedes resurfacing. Identical before and after photos block closure until a different authorized reviewer accepts the evidence with a reason.",
+    "dispute": "After officer closure, the resident reports that the damage remains. The same ticket becomes REOPENED_DISPUTE under supervisor responsibility."
+  },
+  "verified_results": {
+    "source": "02_Documentation/README.md",
+    "application_tests": { "passed": 295, "including_alert_and_public_link_tests": 51 },
+    "isolated_safety_checks": { "passed": 10, "total": 10 },
+    "browser_scenarios": { "passed": 8, "total": 8 },
+    "rule_application": {
+      "rows_checked": 24000,
+      "rows_by_version": { "V2": 8000, "V3": 8000, "V4": 8000 },
+      "scope": "Category, taluka and answers were supplied. Checks covered routing, deadlines, review and follow-up requirements."
+    },
+    "synthetic_v4_fallback_holdout": {
+      "input": "04_Test_Cases/Sample_Test_Data/holdout-36.csv",
+      "category_matches": 22,
+      "total": 36,
+      "matches_out_of_9_each": { "Marathi": 3, "Hindi": 6, "English": 6, "Code-mixed": 7 },
+      "misses": 14,
+      "misses_above_0_85_confidence": 2,
+      "guarded_work_orders": { "allowed": 0, "denied_or_held_for_review": 36 }
+    }
+  },
+  "extensions": [
+    {
+      "id": "EXT01",
+      "name": "Changing district rules",
+      "behavior": "Preview validates CSV changes. Activation checks the preview digest, recalculates eligible cases from filing time and refreshes approvals.",
+      "implementation": ["01_Source_Code/Backend/src/workflow/policy.ts", "01_Source_Code/Backend/src/workflow/routes.ts", "01_Source_Code/Backend/src/workflow/cases.ts"],
+      "verification": ["01_Source_Code/Other_Files/evals/policy.ts", "01_Source_Code/Backend/src/workflow/workflow.test.ts"]
+    },
+    {
+      "id": "EXT02",
+      "name": "Untrusted complaint and retrieval text",
+      "behavior": "Detected instructions trigger review while preserving the reported issue. Embedded requests cannot grant staff permissions.",
+      "implementation": ["01_Source_Code/Backend/src/controlPlane/untrusted.ts", "01_Source_Code/Backend/src/controlPlane/policyEngine.ts"],
+      "verification": ["01_Source_Code/Backend/src/controlPlane/untrusted.test.ts"]
+    },
+    {
+      "id": "EXT03",
+      "name": "Linked departmental work",
+      "behavior": "Road work waits for pipe repair while lighting can proceed. A transfer back to a previous department stops the cycle for senior review.",
+      "implementation": ["01_Source_Code/Backend/src/workflow/routes.ts", "01_Source_Code/Backend/src/workflow/cases.ts"],
+      "verification": ["01_Source_Code/Backend/src/workflow/workflow.test.ts", "01_Source_Code/Other_Files/evals/browser.py"]
+    },
+    {
+      "id": "EXT04",
+      "name": "Independent evidence review",
+      "behavior": "Photo comparisons flag identical images and some cropped copies. A different supervisor or administrator must assess flagged evidence before closure.",
+      "implementation": ["01_Source_Code/Backend/src/workflow/evidence.ts", "01_Source_Code/Backend/src/workflow/routes.ts"],
+      "verification": ["01_Source_Code/Backend/src/workflow/evidence.test.ts", "01_Source_Code/Other_Files/evals/browser.py"]
+    },
+    {
+      "id": "EXT05",
+      "name": "Connectivity loss and unanswered questions",
+      "behavior": "Pending filings retry on reconnect. The V2 Nanded water case posts reminders at 24 and 48 hours and requests human attention at 72 hours.",
+      "implementation": ["01_Source_Code/Frontend/src/components/SimpleCitizenFlow.tsx", "01_Source_Code/Backend/src/workflow/cases.ts"],
+      "verification": ["01_Source_Code/Other_Files/evals/offline.py", "01_Source_Code/Other_Files/evals/timers.py"]
+    },
+    {
+      "id": "EXT06",
+      "name": "Recurring failures after repair",
+      "behavior": "A third qualifying episode after two repairs within 180 days can prompt preventive inspection. A burst of simultaneous reports cannot establish recurrence. Staff decide whether to inspect.",
+      "implementation": ["01_Source_Code/Backend/src/workflow/recurrence.ts"],
+      "verification": ["01_Source_Code/Backend/src/workflow/recurrence.test.ts", "01_Source_Code/Other_Files/evals/browser.py"]
+    },
+    {
+      "id": "EXT07",
+      "name": "Disputes and missed deadlines",
+      "behavior": "A dispute reopens the original ticket and escalates responsibility. In the V2 water example, deadlines at 96, 120 and 132 hours trigger supervisor, senior and human intervention stages.",
+      "implementation": ["01_Source_Code/Backend/src/agents/pipeline.ts", "01_Source_Code/Backend/src/workflow/cases.ts"],
+      "verification": ["01_Source_Code/Backend/src/workflow/incidents.test.ts", "01_Source_Code/Other_Files/evals/timers.py"]
+    }
+  ],
+  "checks": {
+    "working_directory": "01_Source_Code",
+    "runtime": "Node.js 24 and npm; browser scenarios also require Python 3.11+ and Playwright with Chromium or Edge.",
+    "setup_guide": "06_Setup_Instructions/Installation_Guide.md",
+    "setup": "npm ci",
+    "filing_replay_trace_safety_and_alerts": "npm run judge:check",
+    "application": "npm test",
+    "rules": "npm run policy:check",
+    "fallback": "npm run holdout:check",
+    "type_check": "npm run lint",
+    "build": "npm run build",
+    "browser_after_build": ["npm run smoke -- --queue --desk --browser --offline", "npm run smoke -- --timers --variants --forum --repairs"]
+  },
+  "limits": [
+    "The district data and work orders are synthetic. Mock alert responses and controlled conflict tests cannot establish delivery rates, repair quality or production capacity.",
+    "The holdout has nine examples per language group. Marathi had the fewest matches. Speech support depends on the browser and provider.",
+    "Existing task deadlines can diverge from a revised case deadline. Locality abbreviations can split related episodes.",
+    "Clearing browser storage can erase unsent filings. Images can lose time and GPS metadata. The reopened case view omits prior photo findings and the original completion note."
+  ]
+}

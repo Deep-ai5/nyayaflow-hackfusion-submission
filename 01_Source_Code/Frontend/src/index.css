@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+/* Sorted UI design tokens exposed to Tailwind v4 */
+@theme inline {
+  --color-background: #e9e8e4;
+  --color-surface: #ffffff;
+  --color-column: #f4f3f0;
+  --color-foreground: #1e1e1c;
+  --color-brand-dark: #3a3935;
+  --color-muted: #5f5e5a;
+  --color-dim: #55544f;
+  --color-faint: #5f5e5a;
+  --color-border: #e3e1db;
+  --color-input: #dcd9d2;
+  --color-highlight: #f2a93b;
+  --color-note: #f7d36b;
+  --color-note-tint: #fbe6a6;
+  --color-danger: #e0564e;
+  --color-danger-ink: #b23a1e;
+  --color-danger-tint: #fbe7e1;
+  --color-warn-tint: #fdf0da;
+  --color-warn-ink: #7a4f08;
+  --color-success: #2ea56a;
+  --color-success-ink: #1c7a4c;
+  --color-success-tint: #ddf1e5;
+  --color-info: #3c82c4;
+  --color-info-tint: #e8f1fa;
+  --color-info-ink: #245e92;
+  --font-sans: 'Urbanist', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    --font-serif-display: 'Urbanist', 'Noto Sans Devanagari', system-ui, sans-serif;
+    --font-sans: 'Urbanist', 'Noto Sans Devanagari', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    /* Sorted UI Core Palette */
+    --color-primary: #1e1e1c;
+    --color-primary-active: #3a3935;
+    --color-ink: #1e1e1c;
+    --color-body: #55544f;
+    --color-body-strong: #1e1e1c;
+    --color-muted: #5f5e5a;
+    --color-muted-soft: #8f8c84;
+    --color-hairline: #e3e1db;
+    --color-hairline-soft: #f1efea;
+    --color-hairline-strong: #dcd9d2;
+    --color-canvas: #e9e8e4;
+    --color-canvas-soft: #f4f3f0;
+    --color-surface-card: #ffffff;
+    --color-surface-strong: #f1efea;
+    --color-highlight: #f2a93b;
+    --color-note: #f7d36b;
+    --color-note-ink: #4d4218;
+    --color-danger: #e0564e;
+    --color-danger-ink: #b23a1e;
+    --color-danger-tint: #fbe7e1;
+    --color-warn-tint: #fdf0da;
+    --color-warn-ink: #7a4f08;
+    --color-success: #2ea56a;
+    --color-success-ink: #1c7a4c;
+    --color-success-tint: #ddf1e5;
+    --color-info: #3c82c4;
+    --color-info-tint: #e8f1fa;
+    --color-info-ink: #245e92;
+  }
+
+  html {
+    scroll-padding-top: 84px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html:has(.nf-app[data-variant='a']) {
+    font-size: 87.5%;
+  }
+
+  html.nf-large-text {
+    font-size: 100% !important;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-serif-editorial {
+    font-family: var(--font-serif-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft borderless Sorted UI surfaces */
+.tactile-panel {
+  background: #ffffff;
+  border: 0;
+  border-radius: 24px;
+  box-shadow: 0 1px 2px rgba(30, 30, 28, 0.05);
+}
+
+.tactile-card {
+  background: #ffffff;
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(30, 30, 28, 0.06);
+  transition-property: transform, box-shadow, background-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.tactile-card:hover {
+  box-shadow: 0 8px 20px -8px rgba(30, 30, 28, 0.14), 0 1px 3px rgba(30, 30, 28, 0.06);
+}
+
+.tactile-recessed {
+  background: #f4f3f0;
+  border: 0;
+  border-radius: 20px;
+}
+
+/* Neutral subtle outline for embedded imagery */
+.nf-scene-img {
+  outline: 1px solid rgba(30, 30, 28, 0.08);
+  outline-offset: -1px;
+}
+
+/* Tactile feedback with explicit transition properties (no transition: all) */
+button:not(:disabled) {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition-property: transform, background-color, border-color, color, box-shadow, opacity;
+  transition-duration: 140ms;
+  transition-timing-function: ease-out;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.975);
+}
+
+button.is-tapped:not(:disabled) {
+  transform: scale(0.975);
+}
+
+/* Ink primary pill button (Sorted UI #1E1E1C) */
+.tactile-btn-primary {
+  background: #1e1e1c;
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(30, 30, 28, 0.08);
+}
+
+.tactile-btn-primary:hover:not(:disabled) {
+  background: #3a3935;
+}
+
+/* Outline white pill button */
+.tactile-btn-secondary {
+  background: #ffffff;
+  color: #1e1e1c;
+  border: 1px solid #e3e1db;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+.tactile-btn-secondary:hover:not(:disabled) {
+  background: #f1efea;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled):active,
+  button.is-tapped:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Rounded 18 px input field */
+.tactile-input {
+  background: #ffffff;
+  color: #1e1e1c;
+  border: 1px solid #dcd9d2;
+  border-radius: 18px;
+  transition-property: border-color, box-shadow;
+  transition-duration: 140ms;
+  transition-timing-function: ease-out;
+}
+
+.tactile-input:focus {
+  outline: none;
+  border-color: #1e1e1c;
+  box-shadow: 0 0 0 3px rgba(30, 30, 28, 0.14);
+}
+
+/* Sorted UI soft warm dotted ground utility */
+.sorted-dotted-ground {
+  background-color: #e9e8e4;
+  background-image: radial-gradient(#d3d1cb 1px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+
+/* Subtle custom scrollbars with amber grab on hover */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(85, 84, 79, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f2a93b;
+}
+
+/* Sorted UI floating sidebar shell */
+.sorted-sidebar {
+  width: 232px;
+  flex-shrink: 0;
+  padding: 12px 0 12px 12px;
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+}
+
+@media (width < 64rem) {
+  .sorted-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 71;
+    visibility: hidden;
+    padding: 12px;
+    transform: translateX(-110%);
+  }
+  .sorted-sidebar.is-open {
+    visibility: visible;
+    transform: translateX(0);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sorted-sidebar {
+      transition: transform 200ms ease-out, visibility 200ms;
+    }
+  }
+}

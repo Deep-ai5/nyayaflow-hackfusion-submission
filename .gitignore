@@ -1,0 +1,26 @@
+# Credentials and machine-specific application state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.sqlite*
+*.db
+**/data/
+*.log
+*.zip
+node_modules/
+dist/
+coverage/
+__pycache__/
+*.pyc
+.vite/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+~$*
+*.tsbuildinfo
+*.tmp
+.tmp-*/

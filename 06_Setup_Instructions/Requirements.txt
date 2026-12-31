@@ -1,0 +1,20 @@
+# NyayaFlow | HackFusion 4.0
+#
+# Required for the interactive application and npm run judge:check
+#   Node.js 24.x (tested: 24.15.0) with built-in SQLite
+#   npm (tested: 11.12.1) and a registry connection or populated package cache
+#   A current browser, writable local project directory and an available loopback port
+#   Test platform: Windows x64, Microsoft Edge
+#
+# Install all JavaScript dependencies with npm ci inside 01_Source_Code.
+# Exact versions: 01_Source_Code/package-lock.json. Include the build tools.
+# The local database and schema are created automatically on first start.
+# No cloud service, Docker, external API credential or Python installation is needed
+# for normal judging. Voice input requires permission and browser/provider support.
+#
+# Optional browser smoke suites only: Python 3.11+ (tested: 3.13), Edge at the
+# default Windows path or Playwright Chromium. From 01_Source_Code run:
+#   python -m pip install -r ../06_Setup_Instructions/Requirements.txt
+#   python -m playwright install chromium
+# The base adapter smoke uses the Python standard library and bundled modules.
+playwright==1.60.0

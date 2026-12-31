@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.mp4 binary
+*.gz binary
+*.pdf binary
+*.pptx binary
+*.webp binary
+*.csv -text whitespace=cr-at-eol

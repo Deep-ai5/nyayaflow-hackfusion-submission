@@ -1,0 +1,154 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "get_category_rules",
+      "description": "Read live Category Master policy flags from NyayaFlow's deterministic Control Plane (sensitive, identity_hiding, auto_resolution_allowed, sla_days, responsible_department_id). Never hardcoded.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "category_id": {
+            "type": "string",
+            "description": "Optional Category ID (e.g. 'C005', 'C009', 'C010', 'C030') to inspect specific policy flags. Omit to retrieve all categories."
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "search_historical_cases",
+      "description": "Retrieve supporting historical Nanded civic cases via semantic search (advisory only — precedents never override live Cedar policy).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Normalized English search query describing the civic problem (e.g., 'streetlight outage darkness', 'exposed live electrical wire')."
+          },
+          "category_id": {
+            "type": "string",
+            "description": "Optional Category ID filter (e.g., 'C009')."
+          },
+          "top_k": {
+            "type": "integer",
+            "description": "Number of top matching historical cases to return (default: 5).",
+            "default": 5
+          }
+        },
+        "required": ["query"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "submit_confirmed_grievance",
+      "description": "Submit a citizen-confirmed civic grievance through NyayaFlow's 6-stage Control Plane pipeline. Requires explicit citizen confirmation.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "citizen_name": {
+            "type": "string",
+            "description": "Citizen full name. Automatically redacted in downstream traces if category is sensitive."
+          },
+          "citizen_contact": {
+            "type": "string",
+            "description": "Citizen 10-digit Indian phone number (e.g. '9823044556'). Redacted if category has identity_hiding=true."
+          },
+          "original_text": {
+            "type": "string",
+            "description": "Verbatim citizen complaint text in Marathi, Hindi, or English."
+          },
+          "normalized_english_query": {
+            "type": "string",
+            "description": "English normalized summary of the core grievance for semantic routing and RAG."
+          },
+          "ai_summary": {
+            "type": "string",
+            "description": "Concise 1-line objective summary of the issue."
+          },
+          "language": {
+            "type": "string",
+            "enum": ["mr", "hi", "en"],
+            "description": "Detected ISO-639-1 language code of citizen input ('mr' for Marathi, 'hi' for Hindi, 'en' for English)."
+          },
+          "category_id": {
+            "type": "string",
+            "description": "Target Category Master ID (e.g., 'C009' Streetlights, 'C010' Electrical Hazard, 'C030' Hospital Misconduct, 'C005' Drinking Water)."
+          },
+          "taluka": {
+            "type": "string",
+            "description": "Nanded District Taluka name (e.g., 'Nanded', 'Hadgaon', 'Kinwat', 'Mudkhed', 'Loha', 'Deglur', etc.)."
+          },
+          "locality": {
+            "type": "string",
+            "description": "Specific village, ward, or locality within the Taluka (e.g., 'Vazirabad', 'Shivaji Nagar', 'Pimparkhed')."
+          },
+          "landmark": {
+            "type": "string",
+            "description": "Physical landmark or nearby reference point (e.g. 'Near High School Gate', 'Bus Stand')."
+          },
+          "urgency": {
+            "type": "string",
+            "enum": ["Routine", "Medium", "High", "Immediate"],
+            "description": "Assessed urgency level based on safety, health, and hazard impact."
+          },
+          "submission_id": {"type":"string","description":"Stable reference provided by the confirming client for all retries."},
+          "citizen_confirmed": {
+            "type": "boolean",
+            "description": "Mandatory gate flag: MUST be true. Confirms citizen reviewed receipt and gave explicit consent."
+          }
+        },
+        "required": [
+          "original_text",
+          "normalized_english_query",
+          "language",
+          "category_id",
+          "taluka",
+          "citizen_confirmed", "submission_id"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "create_policy_gated_work_order",
+      "description": "Attempt to create an automated department work order. Evaluated by Cedar policy: permitted for routine auto-resolvable tickets, returns 403 / ASK for sensitive tickets or those requiring human sign-off.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "grievance_id": {
+            "type": "string",
+            "description": "The NyayaFlow grievance ID (e.g. 'GRV-NND-2026-0001')."
+          },
+          "note": {
+            "type": "string",
+            "description": "Optional operational note or instruction for department dispatch crew."
+          }
+        },
+        "required": ["grievance_id"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "inspect_public_sanitized_trace",
+      "description": "Fetch the PII-redacted Decision Evidence Record and tool-call execution spans for public accountability and citizen transparency.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "trace_id": {
+            "type": "string",
+            "description": "Unique trace identifier (e.g. 'TRC-GRV-NND-2026-0001')."
+          }
+        },
+        "required": ["trace_id"]
+      }
+    }
+  }
+]
