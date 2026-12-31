@@ -1,6 +1,8 @@
 # NyayaFlow · HackFusion 4.0
 
 **Live application: [https://nyayaflow.cloud.run/](https://nyayaflow.cloud.run/)**
+## LIVE DEPLOY LINK : https://nyayaflow.cloud.run/
+## DEMO VIDEO LINK : https://drive.google.com/file/d/1e2OaJfb9CJCvVqnKcCah02jrxOTPGMvU/view?usp=sharing
 
 **[Watch the demo · Google Drive](https://drive.google.com/file/d/1e2OaJfb9CJCvVqnKcCah02jrxOTPGMvU/view?usp=sharing)** · **[Full submission ZIP](https://github.com/Deep-ai5/nyayaflow-hackfusion-submission/releases/download/hackfusion-4.0/NyayaFlow_HackFusion_4.0.zip)** · [Codebase ZIP](https://github.com/Deep-ai5/nyayaflow-hackfusion-submission/releases/download/hackfusion-4.0/NyayaFlow_Source_Code.zip) · [Captioned cut · 4:40 MP4](https://github.com/Deep-ai5/nyayaflow-hackfusion-submission/releases/download/hackfusion-4.0/nyayaflow_demo_video.mp4) · [PowerPoint](https://github.com/Deep-ai5/nyayaflow-hackfusion-submission/releases/download/hackfusion-4.0/Project_Presentation.pptx) · [Slides PDF](https://github.com/Deep-ai5/nyayaflow-hackfusion-submission/releases/download/hackfusion-4.0/Project_Presentation.pdf)
 
